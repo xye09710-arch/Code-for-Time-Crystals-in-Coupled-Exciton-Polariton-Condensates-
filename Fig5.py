@@ -407,10 +407,16 @@ for label, d in results.items():
     if cut is not None and cut <= 400.0:
         ax_b.axvline(cut, color=c, ls=':', lw=1.3)
         ax_b.plot(cut, 1.0, 'o', color=c, ms=5, zorder=5)
-        ax_b.annotate(rf'$C(\kappa_0 t_c)/\hbar={cut:.2f}$', (cut, 1.0),
-                      xytext=(5 if cut < 100 else -5, 8),
-                      textcoords='offset points',
-                      ha='left' if cut < 100 else 'right', color=c, fontsize=9)
+        ax_b.annotate(
+    rf'$C(\kappa_0 t_c)/\hbar={cut:.2f}$',
+    (cut, 1.0),
+    xytext=(5 if cut < 100 else -5, 0.5),
+    textcoords=('offset points', 'axes fraction'),
+    ha='left' if cut < 100 else 'right',
+    va='center',
+    color=c,
+    fontsize=9
+)
 ax_b.axhline(1.0, color='0.3', ls='--', lw=1.1)
 ax_b.set_xscale('linear')
 ax_b.set_xlim(0.0, 400.0)
@@ -455,6 +461,7 @@ ax_c.legend(ncol=2, loc='upper left', bbox_to_anchor=(0.08,1.0),
 # Markers past each case's breakdown are formal linearized extrapolations.
 stride = max(1, len(cycle_mid)//55)
 idx = np.arange(0, len(cycle_mid), stride)
+idx = idx[::2]
 for label, d in results.items():
     if d['C'] == 10 and 'fit' in d:
         slope, intercept, r2 = d['fit']
@@ -465,7 +472,7 @@ for label, d in results.items():
     C = d['C']
     if C == 1:
         ax_d.plot(cycle_mid[idx], d['avg_dN1'][idx], ls='none', marker='o',
-                  color=colors[C], ms=1.8, zorder=3, label=r'$C=1$')
+                  color=colors[C], ms=2.5, zorder=3, label=r'$C=1$')
     else:
         ax_d.plot(cycle_mid[idx], d['avg_dN1'][idx], ls='none', marker='s',
                   markerfacecolor='none', markeredgecolor=colors[C],
