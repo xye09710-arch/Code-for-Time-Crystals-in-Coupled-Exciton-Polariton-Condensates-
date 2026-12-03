@@ -193,8 +193,8 @@ ax3.text(-0.13, 0.99, '(c)', transform=ax3.transAxes,
          fontsize=20, va='top', ha='right')
 
 legend_handles = [
-    Line2D([0], [0], color='red', lw=2, label='Eq. (4a)'),
-    Line2D([0], [0], color='blue', lw=2, label='Eq. (4b)')
+    Line2D([0], [0], color='red', lw=2, label='Eq. (6a)'),
+    Line2D([0], [0], color='blue', lw=2, label='Eq. (6b)')
 ]
 
 ax3.legend(handles=legend_handles,
